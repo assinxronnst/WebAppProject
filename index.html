@@ -1,0 +1,1595 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎁 GiftRunner</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=Rajdhani:wght@500;700&display=swap');
+
+        :root {
+            --bg-deep: #070b12;
+            --bg-mid: #0f1727;
+            --bg-card: rgba(16, 25, 44, 0.7);
+            --bg-card-strong: rgba(19, 30, 51, 0.85);
+            --text-main: #e9f5ff;
+            --text-soft: #98aecd;
+            --line-soft: rgba(112, 152, 196, 0.28);
+            --neon-cyan: #39efff;
+            --neon-mint: #53f09e;
+            --neon-amber: #ffb24e;
+            --danger: #ff6b6b;
+            --win-shadow: rgba(83, 240, 158, 0.45);
+            --primary: #3390ec;
+            --color-button: #4caf50;
+            --color-button-hover: #43a047;
+            --color-button-shadow: rgba(76, 175, 80, 0.4);
+            --color-indicator: #ff0055;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, var(--bg-deep), #0a1120 50%, var(--bg-mid));
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-header {
+            width: 100%;
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .logo-section h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.7em;
+            margin: 0;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-mint));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            color: var(--text-soft);
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: color 0.3s, transform 0.2s;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--color-button);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .nav-menu a:hover { color: #fff; transform: translateY(-1px); }
+        .nav-menu a:hover::after { transform: scaleX(1); }
+
+        .balance-info {
+            background: rgba(255, 178, 78, 0.12);
+            border: 1px solid rgba(255, 178, 78, 0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 700;
+            color: #ffd69f;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 16px 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section { display: none; }
+
+        h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--line-soft);
+            backdrop-filter: blur(10px);
+        }
+
+        .welcome-message h1 {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-mint));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #2b7cd3);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(51,144,236,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(51,144,236,0.45);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--color-button), #388e3c);
+            color: #fff;
+            box-shadow: 0 6px 18px var(--color-button-shadow);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px var(--color-button-shadow);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #e53935);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(255,107,107,0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(255,107,107,0.45);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--line-soft);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover { background: rgba(255,255,255,0.14); }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85em;
+            border-radius: 8px;
+        }
+
+        .case-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            padding: 16px 0;
+        }
+
+        .case-card {
+            background: var(--bg-card-strong);
+            border: 1px solid var(--line-soft);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(57,239,255,0.06), transparent 60%);
+            pointer-events: none;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+            border-color: rgba(57,239,255,0.5);
+        }
+
+        .case-card img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            transition: transform 0.3s;
+        }
+
+        .case-card:hover img { transform: scale(1.04); }
+
+        .case-card h3 { font-size: 1.3em; margin: 0 0 6px; color: #fff; }
+        .case-card p { font-size: 1.1em; color: var(--neon-amber); font-weight: 700; }
+
+        .roulette-container {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: rgba(0,0,0,0.35);
+            border-radius: 20px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.7), 0 12px 32px rgba(0,0,0,0.4);
+            margin: 20px 0 32px;
+            border: 2px solid var(--line-soft);
+        }
+
+        .roulette-items {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            transition: transform 5.5s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .item-card {
+            min-width: 200px;
+            height: 220px;
+            margin: 0 10px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+            background: rgba(20,30,50,0.8);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .item-card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.6);
+        }
+
+        .item-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 6px;
+            pointer-events: none;
+        }
+
+        .item-card .item-name {
+            font-size: 0.95em;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 160px;
+        }
+
+        .item-card .item-price {
+            font-size: 0.85em;
+            color: var(--neon-amber);
+            margin-top: 2px;
+        }
+
+        .indicator {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--color-indicator);
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 18px var(--color-indicator);
+        }
+
+        .open-button-container { text-align: center; }
+
+        .open-button {
+            padding: 18px 56px;
+            font-size: 1.5em;
+            font-weight: 800;
+            background: linear-gradient(120deg, #53f09e, #39efff);
+            color: #0a1a14;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 28px rgba(83,240,158,0.35);
+            letter-spacing: 0.5px;
+            width: auto;
+            min-width: 250px;
+        }
+
+        .open-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 36px rgba(83,240,158,0.5);
+        }
+
+        .open-button:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            color: #999;
+        }
+
+        .back-button {
+            padding: 10px 22px;
+            font-size: 1em;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--line-soft);
+            color: var(--text-main);
+            border-radius: 50px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: background 0.3s;
+            font-family: inherit;
+        }
+
+        .back-button:hover { background: rgba(255,255,255,0.16); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            animation: modalFadeIn 0.4s;
+        }
+
+        .modal.show { display: flex; }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-mid);
+            border: 1px solid var(--line-soft);
+            border-radius: 20px;
+            padding: 36px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            animation: zoomIn 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        .win-modal {
+            border-color: rgba(83,240,158,0.7);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(83,240,158,0.3);
+        }
+
+        .lose-modal {
+            border-color: rgba(255,107,107,0.6);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,107,107,0.3);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 16px;
+        }
+
+        .modal-content h3 { font-size: 1.8em; margin: 0 0 8px; }
+        .modal-content .item-rarity { font-size: 1em; margin-bottom: 4px; opacity: 0.8; }
+        .modal-content .item-value { font-size: 1.3em; color: var(--neon-amber); font-weight: 700; }
+
+        .modal-close-btn {
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--line-soft);
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .modal-close-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .item-list-container {
+            margin-top: 32px;
+            padding: 28px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--line-soft);
+        }
+
+        .item-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+            justify-items: center;
+        }
+
+        .item-list-card {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(20,30,50,0.7);
+            transition: transform 0.25s;
+        }
+
+        .item-list-card:hover { transform: translateY(-4px); }
+
+        .item-list-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 6px;
+        }
+
+        .item-list-card .item-name {
+            font-size: 0.85em;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 130px;
+        }
+
+        .item-list-card .item-price { font-size: 0.8em; color: var(--neon-amber); }
+        .item-list-card .item-chance { font-size: 0.75em; color: var(--text-soft); margin-top: 2px; }
+
+        .deposit-panel, .withdraw-panel {
+            margin-top: 20px;
+            padding: 22px;
+            background: rgba(51,144,236,0.08);
+            border-radius: 16px;
+            border: 1px dashed var(--primary);
+            display: none;
+        }
+
+        .deposit-panel input, .withdraw-panel input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            font-size: 1em;
+            margin-bottom: 10px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .deposit-panel input:focus, .withdraw-panel input:focus { border-color: var(--primary); }
+
+        .payment-link {
+            display: inline-block;
+            padding: 12px 22px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .profile-card {
+            background: none;
+            border: none;
+            padding: 0;
+            backdrop-filter: none;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .profile-photo-block {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(138, 43, 226, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 30px rgba(138, 43, 226, 0.15);
+            background: rgba(16, 25, 44, 0.6);
+        }
+
+        .profile-info-block {
+            background: rgba(16, 25, 44, 0.4);
+            border: 1px solid var(--line-soft);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s;
+        }
+
+        .profile-info-block:hover {
+            background: rgba(16, 25, 44, 0.55);
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .profile-info-block p {
+            font-size: 1.05em;
+            margin: 8px 0;
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-info-block p b {
+            min-width: 120px;
+            color: var(--text-soft);
+        }
+
+        .profile-info-block span {
+            font-weight: 700;
+            color: var(--neon-amber);
+        }
+
+        .balance-card {
+            background: var(--bg-card);
+            border: 1px solid var(--line-soft);
+            border-radius: 20px;
+            padding: 36px;
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .balance-card p {
+            font-size: 1.1em;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .balance-card span { font-weight: 700; color: var(--neon-amber); }
+
+        .inventory-sort {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .sort-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .sort-dropdown-btn {
+            padding: 10px 20px;
+            background: rgba(16, 25, 44, 0.5);
+            border: 1px solid var(--line-soft);
+            color: var(--text-soft);
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 180px;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .sort-dropdown-btn:hover {
+            background: rgba(16, 25, 44, 0.7);
+            border-color: rgba(112, 152, 196, 0.5);
+            color: #fff;
+        }
+
+        .sort-dropdown-btn .arrow {
+            font-size: 0.7em;
+            transition: transform 0.3s;
+            color: var(--text-soft);
+        }
+
+        .sort-dropdown-btn.open .arrow {
+            transform: rotate(180deg);
+            color: #c99dff;
+        }
+
+        .sort-dropdown-btn.open {
+            border-color: rgba(138, 43, 226, 0.5);
+            color: #c99dff;
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        .sort-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 6px;
+            background: rgba(11, 18, 30, 0.98);
+            border: 1px solid rgba(112, 152, 196, 0.25);
+            border-radius: 14px;
+            padding: 6px;
+            min-width: 210px;
+            z-index: 50;
+            display: none;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .sort-dropdown-menu.show {
+            display: block;
+            animation: dropFadeIn 0.2s ease-out;
+        }
+
+        @keyframes dropFadeIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .sort-dropdown-item {
+            padding: 11px 16px;
+            color: var(--text-soft);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.9em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .sort-dropdown-item:hover {
+            background: rgba(138, 43, 226, 0.15);
+            color: #c99dff;
+        }
+
+        .sort-dropdown-item.active {
+            background: rgba(138, 43, 226, 0.2);
+            color: #c99dff;
+            font-weight: 700;
+        }
+
+        .sort-dropdown-item .icon {
+            font-size: 1.1em;
+            width: 22px;
+            text-align: center;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            justify-items: center;
+            padding: 16px 0;
+        }
+
+        .inventory-empty {
+            text-align: center;
+            color: var(--text-soft);
+            padding: 40px;
+            font-size: 1.1em;
+        }
+
+        .sell-btn {
+            margin-top: 8px;
+            padding: 8px 14px;
+            font-size: 0.8em;
+            width: 100%;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .sell-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.5);
+        }
+
+        .rate-info {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: var(--text-soft);
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 8px;
+                padding: 10px 16px;
+            }
+            .nav-menu { gap: 14px; font-size: 0.9em; }
+            .case-gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .roulette-container { height: 200px; }
+            .item-card { min-width: 160px; height: 180px; }
+            .item-card img { width: 100px; height: 100px; }
+            .open-button { padding: 14px 36px; font-size: 1.2em; min-width: 200px; }
+            .inventory-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+            .sort-dropdown-btn { min-width: 160px; font-size: 0.85em; padding: 8px 16px; }
+            .sort-dropdown-menu { min-width: 190px; }
+            .profile-info-block p b { min-width: 100px; font-size: 0.9em; }
+            .profile-info-block p { font-size: 0.95em; }
+        }
+
+        @media (max-width: 480px) {
+            .case-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .case-card { padding: 14px; }
+            .case-card h3 { font-size: 1em; }
+            .case-card p { font-size: 0.9em; }
+            .roulette-container { height: 160px; }
+            .item-card { min-width: 130px; height: 150px; }
+            .item-card img { width: 80px; height: 80px; }
+            .item-list-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+            .inventory-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+            .open-button { padding: 12px 28px; font-size: 1.1em; min-width: 180px; }
+            .sort-dropdown-btn { min-width: 140px; font-size: 0.8em; padding: 8px 12px; }
+            .sort-dropdown-menu { min-width: 170px; }
+            .sort-dropdown-item { font-size: 0.85em; padding: 10px 14px; }
+            .profile-info-block p b { min-width: 85px; font-size: 0.85em; }
+            .profile-info-block p { font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header" id="main-header" style="display: none;">
+    <nav class="nav-menu">
+        <a href="#" data-section="cases">Кейсы</a>
+        <a href="#" data-section="inventory">Инвентарь</a>
+        <a href="#" data-section="profile">Профиль</a>
+        <a href="#" data-section="balance">Баланс</a>
+    </nav>
+    <div class="balance-info">⭐ <span id="balance-value">0</span></div>
+</header>
+
+<div class="container">
+    <div class="welcome-message" id="welcome-message">
+        <h1>🎁 Добро пожаловать в GiftRunner!</h1>
+        <p style="color: var(--text-soft); margin-top: 16px;">
+            Запустите приложение из Telegram-бота, чтобы начать игру.
+        </p>
+    </div>
+
+    <div class="content-section" id="cases-section">
+        <h2>🎁 Выберите кейс</h2>
+        <div class="case-gallery" id="case-gallery"></div>
+    </div>
+
+    <div class="content-section" id="roulette-section">
+        <button class="back-button" onclick="switchSection('cases')">← К кейсам</button>
+        <h2 id="roulette-case-title"></h2>
+        <div class="roulette-container">
+            <div class="indicator"></div>
+            <div class="roulette-items" id="roulette-items"></div>
+        </div>
+        <div class="open-button-container">
+            <button class="open-button" id="open-btn">Открыть <span id="open-btn-price"></span> ⭐</button>
+        </div>
+        <div class="item-list-container" id="item-list-container">
+            <h3 id="item-list-title" style="margin-bottom: 16px;"></h3>
+            <div class="item-list-grid" id="item-list"></div>
+        </div>
+    </div>
+
+    <div class="content-section" id="inventory-section">
+        <h2>🎒 Инвентарь</h2>
+        <div class="inventory-sort" id="inventory-sort" style="display:none;">
+            <div class="sort-dropdown" id="sort-dropdown">
+                <button class="sort-dropdown-btn" id="sort-dropdown-btn" onclick="toggleSortDropdown()">
+                    <span id="sort-current-icon">🕐</span>
+                    <span id="sort-current-text">Новые</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="sort-dropdown-menu" id="sort-dropdown-menu">
+                    <button class="sort-dropdown-item active" data-sort="newest" data-icon="🕐" data-text="Новые" onclick="setInventorySort('newest')">
+                        <span class="icon">🕐</span> Новые
+                    </button>
+                    <button class="sort-dropdown-item" data-sort="price_desc" data-icon="💰" data-text="Дорогие" onclick="setInventorySort('price_desc')">
+                        <span class="icon">💰</span> Дорогие
+                    </button>
+                    <button class="sort-dropdown-item" data-sort="price_asc" data-icon="💵" data-text="Дешевые" onclick="setInventorySort('price_asc')">
+                        <span class="icon">💵</span> Дешевые
+                    </button>
+                    <button class="sort-dropdown-item" data-sort="rarity" data-icon="⭐" data-text="По редкости" onclick="setInventorySort('rarity')">
+                        <span class="icon">⭐</span> По редкости
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="inventory-empty" id="inventory-empty">Инвентарь пуст. Откройте кейс, чтобы получить предметы!</div>
+        <div class="inventory-grid" id="inventory-grid"></div>
+    </div>
+
+    <div class="content-section" id="profile-section">
+        <h2>👤 Профиль</h2>
+        <div class="profile-card">
+            <div class="profile-photo-block">
+                <img id="profile-photo" src="" alt="Фото профиля" class="profile-photo" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="profile-info-block">
+                <p>📛 <b>Имя:</b> <span id="profile-name">—</span></p>
+                <p>🆔 <b>ID:</b> <span id="profile-id">—</span></p>
+            </div>
+            
+            <div class="profile-info-block">
+                <p>💰 <b>Баланс:</b> <span id="profile-balance">0</span> ⭐</p>
+                <p>🌟 <b>Лучший дроп:</b> <span id="profile-best-drop">—</span></p>
+                <p>❤️ <b>Любимый кейс:</b> <span id="profile-favorite-case">—</span></p>
+            </div>
+            
+            <div style="margin-top: 16px;">
+                <button class="btn btn-success" onclick="switchSection('balance')">💳 Пополнить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="balance-section">
+        <h2>💰 Баланс</h2>
+        <div class="balance-card" style="text-align: center;">
+            <p style="font-size: 2.5em; font-weight: 800; color: var(--neon-amber);" id="balance-large">0 ⭐</p>
+            <p style="margin: 16px 0;">Хотите пополнить баланс?</p>
+            <button class="btn btn-success" onclick="toggleDepositPanel()">💳 Пополнить</button>
+            <button class="btn btn-primary" onclick="toggleWithdrawPanel()" style="margin-top: 10px;">💸 Вывести TON</button>
+            
+            <div class="deposit-panel" id="deposit-panel">
+                <h4 style="margin-bottom: 10px;">💎 Пополнение через TON</h4>
+                <input type="number" id="deposit-amount" placeholder="Сумма в TON" step="0.1" min="0.1">
+                <button class="btn btn-primary" onclick="createDeposit()" style="width:100%;">Создать счет</button>
+                <div id="payment-info" style="margin-top: 10px;"></div>
+            </div>
+            
+            <div class="withdraw-panel" id="withdraw-panel">
+                <h4 style="margin-bottom: 10px;">💸 Вывод в TON</h4>
+                <div class="rate-info" id="withdraw-rate-info">Загрузка курса...</div>
+                <input type="text" id="withdraw-address" placeholder="Адрес TON кошелька (UQ...)">
+                <input type="number" id="withdraw-amount" placeholder="Сумма в ⭐" step="1" min="100">
+                <button class="btn btn-primary" onclick="withdrawTon()" style="width:100%;margin-top:8px;">💸 Вывести</button>
+                <div id="withdraw-info" style="margin-top: 10px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="result-modal">
+    <div class="modal-content" id="modal-item-info"></div>
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+    const API_BASE = '/api';
+    let telegramUser = null;
+    let userStats = null;
+    let casesData = [];
+    let currentCase = null;
+    let withdrawRateData = null;
+    let inventorySortMode = 'newest';
+
+    function esc(str) {
+        if (!str && str !== 0) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatNumber(n) {
+        return Number(n || 0).toLocaleString('ru-RU');
+    }
+
+    async function initApp() {
+        if (window.Telegram && window.Telegram.WebApp) {
+            const initData = window.Telegram.WebApp.initDataUnsafe;
+            if (initData.user) {
+                telegramUser = initData.user;
+                document.getElementById('welcome-message').style.display = 'none';
+                document.getElementById('main-header').style.display = 'flex';
+                await loadState();
+                switchSection('cases');
+            } else {
+                document.getElementById('welcome-message').style.display = 'block';
+            }
+        } else {
+            document.getElementById('welcome-message').style.display = 'block';
+        }
+    }
+
+    async function loadState() {
+        if (!telegramUser) return;
+        
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': window.Telegram.WebApp.initData
+        };
+        
+        try {
+            const res = await fetch(
+                `${API_BASE}/state?username=${encodeURIComponent(telegramUser.username || '')}&first_name=${encodeURIComponent(telegramUser.first_name || '')}`, 
+                { headers: headers }
+            );
+            
+            const data = await res.json();
+            
+            if (!data.success) {
+                alert(data.error || 'Ошибка загрузки данных');
+                document.getElementById('welcome-message').style.display = 'block';
+                document.getElementById('main-header').style.display = 'none';
+                return;
+            }
+
+            userStats = data.user;
+            casesData = data.cases;
+            
+            updateAllUI();
+            populateCaseGallery();
+            
+            if (document.getElementById('inventory-section').style.display === 'block') {
+                renderInventory();
+            }
+            
+            if (document.getElementById('cases-section').style.display === 'block') {
+                populateCaseGallery();
+            }
+            
+            console.log('✅ Данные успешно загружены');
+        } catch (e) {
+            console.error('❌ Ошибка при загрузке данных:', e);
+            const errorMsg = 'Не удалось соединиться с сервером. Проверьте интернет-соединение.';
+            if (document.getElementById('cases-section').style.display !== 'none') {
+                document.getElementById('case-gallery').innerHTML = 
+                    `<p style="text-align:center;color:var(--danger);">${esc(errorMsg)}</p>`;
+            }
+        }
+    }
+
+    function updateAllUI() {
+        if (!userStats) return;
+
+        const bal = userStats.balance || 0;
+        document.getElementById('balance-value').textContent = formatNumber(bal);
+        document.getElementById('balance-large').textContent = formatNumber(bal) + ' ⭐';
+
+        const photoUrl = telegramUser?.photo_url || telegramUser?.photoUrl || '';
+        const photoEl = document.getElementById('profile-photo');
+        if (photoUrl && photoEl) {
+            photoEl.src = photoUrl;
+            photoEl.style.display = 'block';
+        } else if (photoEl) {
+            photoEl.style.display = 'none';
+        }
+
+        document.getElementById('profile-id').textContent = userStats.telegram_id || '—';
+        document.getElementById('profile-name').textContent = telegramUser?.first_name || userStats.username || '—';
+        document.getElementById('profile-balance').textContent = formatNumber(bal);
+        document.getElementById('profile-best-drop').textContent = userStats.best_drop
+            ? esc(userStats.best_drop.name) + ' (' + formatNumber(userStats.best_drop.value) + ' ⭐)'
+            : '—';
+        document.getElementById('profile-favorite-case').textContent = esc(userStats.favorite_case || '—');
+    }
+
+    function populateCaseGallery() {
+        const gallery = document.getElementById('case-gallery');
+        if (!casesData.length) {
+            gallery.innerHTML = '<p style="text-align:center;color:var(--text-soft);">Кейсы не найдены</p>';
+            return;
+        }
+
+        gallery.innerHTML = casesData.map(c => `
+            <div class="case-card" onclick="showCaseDetails('${esc(c.id)}')">
+                <img src="${esc(c.image)}" alt="${esc(c.name)}" onerror="this.style.display='none'">
+                <h3>${esc(c.name)}</h3>
+                <p>${formatNumber(c.price)} ⭐</p>
+            </div>
+        `).join('');
+    }
+
+    function showCaseDetails(caseId) {
+        currentCase = casesData.find(c => c.id === caseId);
+        if (!currentCase) return;
+
+        switchSection('roulette');
+        document.getElementById('roulette-case-title').textContent = currentCase.name;
+        document.getElementById('open-btn-price').textContent = formatNumber(currentCase.price);
+        document.getElementById('item-list-title').textContent = 'Что может выпасть из «' + currentCase.name + '»:';
+
+        populateItemList(currentCase.items);
+        resetRoulette();
+    }
+
+    function populateItemList(items) {
+        const list = document.getElementById('item-list');
+        list.innerHTML = items.map(item => `
+            <div class="item-list-card">
+                <img src="img/${esc(item.file || item.item_name.replace(/[^a-zA-Z0-9]/g, '_') + '.gif')}" 
+                     alt="${esc(item.item_name)}" 
+                     onerror="this.src='img/placeholder.png'">
+                <div class="item-name">${esc(item.item_name)}</div>
+                <div class="item-price">${formatNumber(item.value)} ⭐</div>
+                <div class="item-chance">${item.chance !== null ? item.chance + '%' : 'Случайно'}</div>
+            </div>
+        `).join('');
+    }
+
+    function resetRoulette() {
+        if (!currentCase) return;
+        const container = document.getElementById('roulette-items');
+        const items = [];
+        for (let i = 0; i < 50; i++) {
+            const randomItem = getRandomItem(currentCase.items);
+            items.push(randomItem);
+        }
+        renderRouletteItems(container, items);
+        container.style.transition = 'none';
+        container.style.transform = 'translateX(0)';
+    }
+
+    function renderRouletteItems(container, items) {
+        container.innerHTML = items.map(item => `
+            <div class="item-card">
+                <img src="img/${esc(item.file || item.item_name.replace(/[^a-zA-Z0-9]/g, '_') + '.gif')}" 
+                     alt="${esc(item.item_name)}" 
+                     onerror="this.style.display='none'">
+                <div class="item-name">${esc(item.item_name)}</div>
+                <div class="item-price">${formatNumber(item.value)} ⭐</div>
+            </div>
+        `).join('');
+    }
+
+    function getRandomItem(items) {
+        const totalChance = items.reduce((s, i) => s + (i.chance || 0), 0);
+        if (totalChance === 0) {
+            return items[Math.floor(Math.random() * items.length)];
+        }
+        let r = Math.random() * totalChance;
+        for (const item of items) {
+            r -= (item.chance || 0);
+            if (r <= 0) return item;
+        }
+        return items[items.length - 1];
+    }
+
+    async function openCaseAction() {
+        if (!currentCase || !telegramUser) {
+            alert('Ошибка: кейс не выбран или пользователь не авторизован');
+            return;
+        }
+
+        const btn = document.getElementById('open-btn');
+        const originalHTML = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '🎰 Крутим...';
+
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': window.Telegram.WebApp.initData
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/open_case`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({
+                    case_id: currentCase.id,
+                    upgrade_multiplier: 1
+                })
+            });
+            
+            const data = await res.json();
+            
+            if (!data.success) {
+                throw new Error(data.error || 'Ошибка сервера');
+            }
+
+            const result = data.result;
+            const wonItem = result.item;
+
+            if (!wonItem) {
+                throw new Error('Нет данных о предмете');
+            }
+
+            const finalPosition = 25;
+            const newItems = [];
+            
+            for (let i = 0; i < finalPosition; i++) {
+                newItems.push(getRandomItem(currentCase.items));
+            }
+            
+            newItems.push(wonItem);
+            
+            for (let i = finalPosition + 1; i < 50; i++) {
+                newItems.push(getRandomItem(currentCase.items));
+            }
+
+            const container = document.getElementById('roulette-items');
+            renderRouletteItems(container, newItems);
+
+            requestAnimationFrame(() => {
+                const firstCard = container.querySelector('.item-card');
+                if (!firstCard) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                    const priceSpan = btn.querySelector('#open-btn-price');
+                    if (priceSpan) priceSpan.textContent = formatNumber(currentCase.price);
+                    showResultModal(wonItem, result);
+                    return;
+                }
+
+                const itemWidth = firstCard.offsetWidth + 20;
+                const containerWidth = container.offsetWidth;
+                const offset = (containerWidth / 2) - (itemWidth / 2);
+                const finalTranslateX = -((finalPosition * itemWidth) - offset);
+
+                container.style.transition = 'transform 5.5s cubic-bezier(0.22, 1, 0.36, 1)';
+                container.style.transform = `translateX(${finalTranslateX}px)`;
+            });
+
+            setTimeout(() => {
+                showResultModal(wonItem, result);
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                const priceSpan = btn.querySelector('#open-btn-price');
+                if (priceSpan) priceSpan.textContent = formatNumber(currentCase.price);
+                userStats.balance = result.new_balance;
+                updateAllUI();
+                setTimeout(() => resetRoulette(), 300);
+            }, 5600);
+
+        } catch (e) {
+            console.error('❌ Ошибка при открытии кейса:', e);
+            alert(e.message || 'Ошибка при открытии кейса');
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+            const priceSpan = btn.querySelector('#open-btn-price');
+            if (priceSpan) priceSpan.textContent = formatNumber(currentCase.price);
+        }
+    }
+
+    function showResultModal(item, result) {
+        const modal = document.getElementById('result-modal');
+        const content = document.getElementById('modal-item-info');
+        const isWin = result.status === 'win';
+
+        content.className = 'modal-content ' + (isWin ? 'win-modal' : 'lose-modal');
+
+        if (isWin) {
+            content.innerHTML = `
+                <img src="img/${esc(item.file || '')}" 
+                    alt="${esc(item.item_name || 'Предмет')}" 
+                    onerror="this.style.display='none'">
+                <h3>🎉 Победа!</h3>
+                <div class="item-rarity">${esc(item.rarity_ru || 'Обычный')}</div>
+                <div class="item-name" style="margin:4px 0;">${esc(item.item_name || 'Неизвестный предмет')}</div>
+                <div class="item-value">${formatNumber(result.won_value)} ⭐</div>
+                <p style="color:var(--text-soft);font-size:0.8em;margin-top:4px;">Предмет сохранен в инвентарь 🎒</p>
+                <button class="modal-close-btn" onclick="closeModal()">Продолжить</button>
+            `;
+        } else {
+            content.innerHTML = `
+                <div style="font-size: 80px; margin-bottom: 16px;">😢</div>
+                <h3>Мимо</h3>
+                <div class="item-rarity">${esc(item.rarity_ru || 'Обычный')}</div>
+                <div class="item-name" style="margin:4px 0;">${esc(item.item_name || 'Не повезло')}</div>
+                <div class="item-value">0 ⭐</div>
+                <button class="modal-close-btn" onclick="closeModal()">Продолжить</button>
+            `;
+        }
+
+        modal.classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('result-modal').classList.remove('show');
+    }
+
+    function toggleDepositPanel() {
+        const panel = document.getElementById('deposit-panel');
+        panel.style.display = panel.style.display === 'none' || panel.style.display === '' ? 'block' : 'none';
+    }
+
+    async function createDeposit() {
+        const amount = parseFloat(document.getElementById('deposit-amount').value);
+        if (!amount || amount <= 0) return alert('Введите сумму TON');
+        if (!telegramUser) return alert('Вы не авторизованы');
+
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': window.Telegram.WebApp.initData
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/deposit`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({ amount_ton: amount })
+            });
+            const data = await res.json();
+            if (!data.success) return alert(data.error);
+
+            document.getElementById('payment-info').innerHTML = `
+                <a href="${esc(data.payment_link)}" class="payment-link" target="_blank">💎 Оплатить ${esc(data.amount_ton)} TON</a>
+                <button class="btn btn-success" style="margin-top:8px;width:100%;" onclick="checkDeposit('${esc(data.comment)}')">✅ Проверить оплату</button>
+            `;
+        } catch (e) {
+            alert('Ошибка соединения');
+        }
+    }
+
+    async function checkDeposit(comment) {
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': window.Telegram.WebApp.initData
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/check_deposit`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({ comment })
+            });
+            const data = await res.json();
+            if (data.paid) {
+                alert('✅ Зачислено ' + formatNumber(data.amount_stars) + ' ⭐!');
+                await loadState();
+            } else {
+                alert('⏳ Оплата ещё не поступила. Попробуйте позже.');
+            }
+        } catch (e) {
+            alert('Ошибка соединения');
+        }
+    }
+
+    async function sellItem(itemId) {
+        if (!confirm('Продать этот предмет? Вы получите его полную стоимость на баланс.')) return;
+
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': window.Telegram.WebApp.initData
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/sell_item`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({ item_id: itemId })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('✅ Предмет продан за ' + formatNumber(data.sold_item.value) + ' ⭐!');
+                userStats.balance = data.new_balance;
+                updateAllUI();
+                await loadState();
+                switchSection('inventory');
+            } else {
+                alert(data.error);
+            }
+        } catch (e) {
+            alert('Ошибка соединения');
+        }
+    }
+
+    async function loadWithdrawRate() {
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': window.Telegram.WebApp.initData
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/withdraw_rate`, { headers: headers });
+            const data = await res.json();
+            if (data.success) {
+                withdrawRateData = data;
+                document.getElementById('withdraw-rate-info').innerHTML = `
+                    📊 <b>Курс:</b> ${data.rate.ton_amount} TON = ${data.rate.stars_amount} ⭐<br>
+                    💸 <b>Комиссия:</b> ${data.fee_percent}%<br>
+                    📉 <b>Мин. вывод:</b> ${formatNumber(data.min_withdraw_stars)} ⭐
+                `;
+            }
+        } catch (e) {
+            console.error('Ошибка загрузки курса:', e);
+        }
+    }
+
+    function toggleWithdrawPanel() {
+        const panel = document.getElementById('withdraw-panel');
+        if (panel.style.display === 'none' || panel.style.display === '') {
+            panel.style.display = 'block';
+            loadWithdrawRate();
+        } else {
+            panel.style.display = 'none';
+        }
+    }
+
+    async function withdrawTon() {
+        const address = document.getElementById('withdraw-address').value.trim();
+        const amount = parseInt(document.getElementById('withdraw-amount').value);
+
+        if (!address) return alert('Введите адрес TON кошелька');
+        if (!address.startsWith('UQ') && !address.startsWith('EQ')) {
+            return alert('Неверный формат адреса TON. Адрес должен начинаться с UQ или EQ');
+        }
+        if (!amount || amount < 100) return alert('Минимальная сумма вывода: 100 ⭐');
+        if (amount > (userStats?.balance || 0)) return alert('Недостаточно средств на балансе');
+
+        if (!confirm(`Вывести ${formatNumber(amount)} ⭐ на адрес:\n${address}?`)) return;
+
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Telegram-Init-Data': window.Telegram.WebApp.initData
+        };
+
+        const infoDiv = document.getElementById('withdraw-info');
+        infoDiv.innerHTML = '<p style="color:var(--neon-cyan);">⏳ Отправляем TON...</p>';
+
+        try {
+            const res = await fetch(`${API_BASE}/withdraw`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({
+                    ton_address: address,
+                    stars_amount: amount
+                })
+            });
+            const data = await res.json();
+            
+            if (data.success) {
+                infoDiv.innerHTML = `
+                    <div style="color:var(--neon-mint);">
+                        <p>✅ <b>Вывод успешен!</b></p>
+                        <p>💎 Сумма: ${formatNumber(data.withdraw.stars_amount)} ⭐</p>
+                        <p>💰 К получению: <b>${data.withdraw.ton_to_send} TON</b></p>
+                        <p>📊 Курс: ${data.withdraw.rate.ton_amount} TON = ${data.withdraw.rate.stars_amount} ⭐</p>
+                        ${data.withdraw.fee_ton > 0 ? `<p>🔻 Комиссия: ${data.withdraw.fee_ton} TON</p>` : ''}
+                        <p style="font-size:0.75em;margin-top:4px;">🔗 Tx: ${esc(data.withdraw.tx_hash)}</p>
+                    </div>
+                `;
+                userStats.balance = data.new_balance;
+                updateAllUI();
+                document.getElementById('withdraw-amount').value = '';
+            } else {
+                infoDiv.innerHTML = `<p style="color:var(--danger);">❌ ${esc(data.error)}</p>`;
+                if (data.new_balance !== undefined) {
+                    userStats.balance = data.new_balance;
+                    updateAllUI();
+                }
+            }
+        } catch (e) {
+            infoDiv.innerHTML = '<p style="color:var(--danger);">❌ Ошибка соединения</p>';
+        }
+    }
+
+    function toggleSortDropdown() {
+        const menu = document.getElementById('sort-dropdown-menu');
+        const btn = document.getElementById('sort-dropdown-btn');
+        const isOpen = menu.classList.contains('show');
+        
+        if (isOpen) {
+            menu.classList.remove('show');
+            btn.classList.remove('open');
+        } else {
+            menu.classList.add('show');
+            btn.classList.add('open');
+        }
+    }
+
+    function setInventorySort(mode) {
+        inventorySortMode = mode;
+        
+        const menu = document.getElementById('sort-dropdown-menu');
+        const btn = document.getElementById('sort-dropdown-btn');
+        menu.classList.remove('show');
+        btn.classList.remove('open');
+        
+        document.querySelectorAll('.sort-dropdown-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.dataset.sort === mode) {
+                item.classList.add('active');
+                document.getElementById('sort-current-icon').textContent = item.dataset.icon;
+                document.getElementById('sort-current-text').textContent = item.dataset.text;
+            }
+        });
+        
+        renderInventory();
+    }
+
+    document.addEventListener('click', function(e) {
+        const dropdown = document.getElementById('sort-dropdown');
+        if (dropdown && !dropdown.contains(e.target)) {
+            const menu = document.getElementById('sort-dropdown-menu');
+            const btn = document.getElementById('sort-dropdown-btn');
+            if (menu) menu.classList.remove('show');
+            if (btn) btn.classList.remove('open');
+        }
+    });
+
+    function switchSection(section) {
+        document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+        const target = document.getElementById(section + '-section');
+        if (target) target.style.display = 'block';
+
+        if (section === 'profile') updateAllUI();
+        if (section === 'inventory') renderInventory();
+        if (section === 'balance') {
+            document.getElementById('balance-large').textContent = formatNumber(userStats?.balance || 0) + ' ⭐';
+        }
+    }
+
+    function renderInventory() {
+        const grid = document.getElementById('inventory-grid');
+        const empty = document.getElementById('inventory-empty');
+
+        if (!userStats || !userStats.inventory || !userStats.inventory.length) {
+            empty.style.display = 'block';
+            grid.innerHTML = '';
+            const sortContainer = document.getElementById('inventory-sort');
+            if (sortContainer) sortContainer.style.display = 'none';
+            return;
+        }
+
+        empty.style.display = 'none';
+        
+        const sortContainer = document.getElementById('inventory-sort');
+        if (sortContainer) sortContainer.style.display = 'flex';
+        
+        let sortedInventory = [...userStats.inventory];
+        
+        const rarityOrder = {
+            'super-legendary': 1,
+            'legendary': 2,
+            'epic': 3,
+            'rare': 4,
+            'unusual': 5,
+            'common': 6
+        };
+        
+        switch(inventorySortMode) {
+            case 'newest':
+                break;
+            case 'price_desc':
+                sortedInventory.sort((a, b) => b.value - a.value);
+                break;
+            case 'price_asc':
+                sortedInventory.sort((a, b) => a.value - b.value);
+                break;
+            case 'rarity':
+                sortedInventory.sort((a, b) => {
+                    const rarityA = rarityOrder[a.rarity] || 99;
+                    const rarityB = rarityOrder[b.rarity] || 99;
+                    if (rarityA !== rarityB) return rarityA - rarityB;
+                    return b.value - a.value;
+                });
+                break;
+        }
+
+        grid.innerHTML = sortedInventory.map(item => `
+            <div class="item-list-card">
+                <img src="img/${esc(item.file || item.item_name.replace(/[^a-zA-Z0-9]/g, '_') + '.gif')}" 
+                     alt="${esc(item.item_name)}" 
+                     onerror="this.src='img/placeholder.png'">
+                <div class="item-name">${esc(item.item_name)}</div>
+                <div class="item-price">${formatNumber(item.value)} ⭐</div>
+                <div style="font-size:0.7em;color:var(--text-soft);margin-top:2px;">${esc(item.rarity_ru || '')}</div>
+                <button class="sell-btn" onclick="sellItem(${item.id})">
+                    💰 Продать за ${formatNumber(item.value)} ⭐
+                </button>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.sort-dropdown-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.dataset.sort === inventorySortMode) {
+                item.classList.add('active');
+                document.getElementById('sort-current-icon').textContent = item.dataset.icon;
+                document.getElementById('sort-current-text').textContent = item.dataset.text;
+            }
+        });
+    }
+
+    document.getElementById('open-btn').addEventListener('click', openCaseAction);
+
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            switchSection(e.target.dataset.section);
+        });
+    });
+
+    document.getElementById('result-modal').addEventListener('click', e => {
+        if (e.target === document.getElementById('result-modal')) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', initApp);
+
+    setInterval(async () => {
+        if (telegramUser) {
+            await loadState();
+        }
+    }, 30000);
+</script>
+</body>
+</html>
